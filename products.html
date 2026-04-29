@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="gu" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ઉત્પાદનો - અંકુશ સીડ્સ</title>
+    <meta name="description" content="અંકુશ સીડ્સના ઉચ્ચ ગુણવત્તાના કૃષિ બીજ - ઘઉં, કપાસ, ભાજીના બીજ અને વધુ">
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+.product-img-container { position: relative; overflow: hidden; cursor: pointer; }
+.product-img-container img { width: 100%; display: block; transition: transform 0.35s ease; }
+.product-img-container:hover img { transform: scale(1.06); }
+.photo-view-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.48);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  opacity: 0; transition: opacity 0.3s ease;
+  color: #fff; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.5px;
+  pointer-events: none;
+}
+.photo-view-overlay span { font-size: 1.7rem; }
+.product-img-container:hover .photo-view-overlay { opacity: 1; }
+#photoModal {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.82); z-index: 9999;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(5px);
+}
+#photoModal.active { display: flex; animation: pmFadeIn 0.22s ease; }
+@keyframes pmFadeIn { from { opacity:0; } to { opacity:1; } }
+.pm-box {
+  background: #16162a; border-radius: 18px; padding: 26px 22px 22px;
+  max-width: 460px; width: 92%; position: relative;
+  animation: pmSlideUp 0.28s ease;
+  border: 1px solid rgba(255,255,255,0.09);
+  box-shadow: 0 28px 70px rgba(0,0,0,0.65);
+}
+@keyframes pmSlideUp { from { transform:translateY(36px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+.pm-close {
+  position: absolute; top: 13px; right: 14px;
+  background: rgba(255,255,255,0.1); border: none; color: #fff;
+  width: 34px; height: 34px; border-radius: 50%;
+  font-size: 1.05rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.pm-close:hover { background: rgba(255,255,255,0.25); }
+.pm-name { color: #f0c040; font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; padding-right: 38px; }
+.pm-img { width: 100%; border-radius: 12px; object-fit: contain; max-height: 340px; background: #0d0d1a; transition: opacity 0.18s ease; }
+.pm-tabs { display: flex; gap: 10px; margin-top: 14px; }
+.pm-tab {
+  flex: 1; padding: 9px 0; border-radius: 8px;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06); color: #ccc;
+  font-size: 0.87rem; font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  transition: all 0.2s;
+}
+.pm-tab:hover { background: rgba(255,255,255,0.13); color: #fff; }
+.pm-tab.active { background: #f0c040; border-color: #f0c040; color: #16162a; }
+
+/* Zigzag Layout Styles */
+.products-list-zigzag {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+.products-list-zigzag .product-card {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  background: var(--white, #ffffff);
+  border-radius: var(--radius-xl, 1.25rem);
+  overflow: hidden;
+  box-shadow: var(--shadow-md, 0 4px 12px rgba(46, 125, 30, 0.12));
+  transition: all var(--transition-normal, 0.3s ease-in-out);
+}
+.products-list-zigzag .product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl, 0 20px 40px rgba(46, 125, 30, 0.18));
+}
+.products-list-zigzag .product-card:nth-child(even) {
+  flex-direction: row-reverse;
+}
+.products-list-zigzag .product-card > img,
+.products-list-zigzag .product-card .product-img-container {
+  flex: 0 0 50%;
+  max-width: 50%;
+  height: auto;
+}
+.products-list-zigzag .product-card > img {
+  min-height: 400px;
+  object-fit: cover;
+  width: 100%;
+}
+.products-list-zigzag .product-card .product-img-container img {
+  min-height: 400px;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+.products-list-zigzag .product-card .product-content {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.products-list-zigzag .product-card .product-content h3 {
+  font-size: 2.25rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary, #1e3a0f);
+}
+.products-list-zigzag .product-card .product-benefits li {
+  font-size: 1.125rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-secondary, #4a5c36);
+}
+.products-list-zigzag .product-card .product-actions {
+  margin-top: 1.5rem;
+}
+.products-list-zigzag .product-card .product-actions .btn {
+  font-size: 1.1rem;
+  padding: 0.75rem 1.75rem;
+}
+@media (max-width: 992px) {
+  .products-list-zigzag .product-card {
+    flex-direction: column !important;
+  }
+  .products-list-zigzag .product-card > img,
+  .products-list-zigzag .product-card .product-img-container,
+  .products-list-zigzag .product-card .product-content {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  .products-list-zigzag .product-card > img,
+  .products-list-zigzag .product-card .product-img-container img {
+    min-height: 300px;
+  }
+  .products-list-zigzag .product-card .product-content {
+    padding: 2rem;
+  }
+}
+</style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="photos/Ankush-logo.png" alt="અંકુશ સીડ્સ લોગો" class="logo-img">
+                </div>
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">હોમ</a></li>
+                        <li><a href="products.html" class="nav-link active">ઉત્પાદનો</a></li>
+                        <li><a href="about.html" class="nav-link">અમારા વિશે</a></li>
+                        <li><a href="contact.html" class="nav-link">સંપર્ક</a></li>
+                    </ul>
+                </nav>
+                <button class="hamburger" id="hamburger" aria-label="મેનુ ખોલો">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title" style="color: #fdf6e3;">અમારા ઉત્પાદનો</h1>
+                <p class="page-subtitle">ઉચ્ચ ગુણવત્તાના કૃષિ બીજ અને વીજલા</p>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="products-section">
+            <div class="container">
+                <div class="products-list-zigzag">
+                    <div class="product-card">
+                        <img src="photos/ankush444_wheat-front.jpeg" alt="ઘઉં - અંકુશ ૤૤૤" loading="lazy">
+                        <div class="product-content">
+                            <h3>ઘઉં - અંકુશ 444</h3>
+                            <ul class="product-benefits">
+                                <li>95% અંકુરણ દર</li>
+                                <li>બીમારી પ્રતિકારક</li>
+                                <li>ઉચ્ચ ઉતપાદકતા</li>
+                                <li>120-130 દિવસમાં તૈયાર</li>
+                            </ul>
+                            <div class="product-actions">
+                                <a href="contact.html" class="btn btn-outline">વિસ્તારિત જાણકારી</a>
+                                <a href="contact.html" class="btn btn-primary">સંપર્ક</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tal Seeds -->
+                    <div class="product-card">
+                        <div class="product-img-container" onclick="openPM('photos/ankush11_tal_front.jpeg','','તલ - અંકુશ 11')">
+                            <img src="photos/ankush11_tal_front.jpeg" alt="તલ - અંકુશ 11" loading="lazy">
+                            <div class="photo-view-overlay"><span>👁️</span>ફોટો જુઓ</div>
+                        </div>
+                        <div class="product-content">
+                            <h3>તલ - અંકુશ 11</h3>
+                            <ul class="product-benefits">
+                                <li>સફેદ અને તેજસ્વી દાણા</li>
+                                <li>ઉચ્ચ તેલ સામગ્રી</li>
+                                <li>વધુ ઉત્પાદન</li>
+                                <li>રોગ પ્રતિકારક શક્તિ</li>
+                            </ul>
+                            <div class="product-actions">
+                                <a href="contact.html" class="btn btn-outline">વિસ્તારિત જાણકારી</a>
+                                <a href="contact.html" class="btn btn-primary">સંપર્ક</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vegetable Seeds -->
+                    <div class="product-card">
+                        <div class="product-img-container" onclick="openPM('photos/gujarat3_chana_front.jpeg','','ભાજીના બીજ - મિશ્રિત પેકેજ')">
+                            <img src="photos/gujarat3_chana_front.jpeg" alt="ભાજીના બીજ - મિશ્રિત પેકેજ" loading="lazy">
+                            <div class="photo-view-overlay"><span>👁️</span>ફોટો જુઓ</div>
+                        </div>
+                        <div class="product-content">
+                            <h3>ભાજીના બીજ - મિશ્રિત પેકેજ</h3>
+                            <ul class="product-benefits">
+                                <li>10+ વિવિધ પ્રકારના બીજ</li>
+                                <li>ઘરેલું બગીચા માટે આદર્શ</li>
+                                <li>સરળ ઉગાડવા</li>
+                                <li>વર્ષભર ઉત્પાદન</li>
+                            </ul>
+                            <div class="product-actions">
+                                <a href="contact.html" class="btn btn-outline">વિસ્તારિત જાણકારી</a>
+                                <a href="contact.html" class="btn btn-primary">સંપર્ક</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tal (Sesamum) Seeds -->
+                    <div class="product-card">
+                        <div class="product-img-container" onclick="openPM('photos/ankush11_tal_front.jpeg','','તલ - અંકુશ 11 તલ')">
+                            <img src="photos/ankush11_tal_front.jpeg" alt="તલ - અંકુશ 11 તલ" loading="lazy">
+                            <div class="photo-view-overlay"><span>👁️</span>ફોટો જુઓ</div>
+                        </div>
+                        <div class="product-content">
+                            <h3>તલ - અંકુશ 11 તલ</h3>
+                            <ul class="product-benefits">
+                                <li>ઉચ્ચ તેલ સામગ્રી</li>
+                                <li>બીમારી પ્રતિકારક</li>
+                                <li>ઉચ્ચ ઉતપાદકતા</li>
+                                <li>સારી બજાર માંગ</li>
+                            </ul>
+                            <div class="product-actions">
+                                <a href="contact.html" class="btn btn-outline">વિસ્તારિત જાણકારી</a>
+                                <a href="contact.html" class="btn btn-primary">સંપર્ક</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Corn Seeds -->
+                    <div class="product-card">
+                        <div class="product-img-container" onclick="openPM('photos/ankush2_jeeru_front.jpeg','photos/ankush2_jeeru_back.jpeg','જીરુ - અંકુશ ૨ જીરુ')">
+                            <img src="photos/ankush2_jeeru_front.jpeg" alt="જીરુ - અંકુશ ૨ જીરુ" loading="lazy">
+                            <div class="photo-view-overlay"><span>👁️</span>ફોટો જુઓ</div>
+                        </div>
+                        <div class="product-content">
+                            <h3>મકાઈ - અંકુશ ગોલ્ડ</h3>
+                            <ul class="product-benefits">
+                                <li>મીઠા દાણા</li>
+                                <li>ઉચ્ચ પોષક તત્વો</li>
+                                <li>ઝડપી વૃદ્ધિ</li>
+                                <li>બહુવિધ ઉપયોગ</li>
+                            </ul>
+                            <div class="product-actions">
+                                <button class="btn btn-outline" onclick="openProductDetail('corn')">વિસ્તારિત જાણકારી</button>
+                                <a href="contact.html" class="btn btn-primary">સંપર્ક</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rajko Seeds -->
+                    <div class="product-card">
+                        <div class="product-img-container" onclick="openPM('photos/rajka.jpeg','photos/rajka_back.jpeg','રજકો - અંકુશ કુબેર રજકો')">
+                            <img src="photos/rajka.jpeg" alt="રજકો - અંકુશ કુબેર રજકો" loading="lazy">
+                            <div class="photo-view-overlay"><span>👁️</span>ફોટો જુઓ</div>
+                        </div>
+                        <div class="product-content">
+                            <h3>રજકો - અંકુશ કુબેર રજકો</h3>
+                            <ul class="product-benefits">
+                                <li>95% અંકુરણ દર</li>
+                                <li>ઉચ્ચ ઉતપાદન</li>
+                                <li>બીમારી પ્રતિકારક</li>
+                                <li>90-100 દિવસમાં તૈયાર</li>
+                            </ul>
+                            <div class="product-actions">
+                                <a href="product-ankush-kuber-rajko.html" class="btn btn-outline">વિસ્તારિત જાણકારી</a>
+                                <a href="contact.html" class="btn btn-primary">સંપર્ક</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chetak Chana Seeds -->
+                    <div class="product-card">
+                        <div class="product-img-container" onclick="openPM('photos/ankushchetak_chana_front.jpeg','photos/ankushchetak_chana_back.jpeg','ચણા - અંકુશ ચેતક ચણા')">
+                            <img src="photos/ankushchetak_chana_front.jpeg" alt="ચણા - અંકુશ ચેતક ચણા" loading="lazy">
+                            <div class="photo-view-overlay"><span>👁️</span>ફોટો જુઓ</div>
+                        </div>
+                        <div class="product-content">
+                            <h3>ચણા - અંકુશ ચેતક ચણા</h3>
+                            <ul class="product-benefits">
+                                <li>ઉન્નત વેરાયટી</li>
+                                <li>મોટા દાણા</li>
+                                <li>પ્રોટીન ભરપૂર</li>
+                                <li>સારી બજાર માંગ</li>
+                            </ul>
+                            <div class="product-actions">
+                                <a href="contact.html" class="btn btn-outline">વિસ્તારિત જાણકારી</a>
+                                <a href="contact.html" class="btn btn-primary">સંપર્ક</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mustard Seeds -->
+                    <div class="product-card">
+                        <div class="product-img-container" onclick="openPM('photos/ankushsilver_dhani_front.jpeg','photos/ankushsilver_dhani_back.jpeg','ધાણી - અંકુશ સિલ્વર ધાણી')">
+                            <img src="photos/ankushsilver_dhani_front.jpeg" alt="ધાણી - અંકુશ સિલ્વર ધાણી" loading="lazy">
+                            <div class="photo-view-overlay"><span>👁️</span>ફોટો જુઓ</div>
+                        </div>
+                        <div class="product-content">
+                            <h3>સરસવ - અંકુશ તેજ</h3>
+                            <ul class="product-benefits">
+                                <li>ઉચ્ચ તેલ સામગ્રી</li>
+                                <li>બીમારી પ્રતિકારક</li>
+                                <li>ઝડપી પાકવવા</li>
+                                <li>સારી ગુણવત્તા</li>
+                            </ul>
+                            <div class="product-actions">
+                                <button class="btn btn-outline" onclick="openProductDetail('mustard')">વિસ્તારિત જાણકારી</button>
+                                <a href="contact.html" class="btn btn-primary">સંપર્ક</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeProductDetail()">&times;</span>
+            <div id="modalContent">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <img src="photos/ankush_logo_full.jpeg" alt="અંકુશ સીડ્સ લોગો" class="footer-logo">
+                    <p class="footer-description">
+                        અંકુશ સીડ્સ - ગુજરાતના ખેડૂતો માટે વિશ્વસનીય અને ગુણવત્તાયુક્ત બીજ પ્રદાતા. 
+                        અમે તમારા પાકની સફળતા માટે પ્રતિબદ્ધ છીએ.
+                    </p>
+                </div>
+                <div class="footer-center">
+                    <h4>ઝડપી લિંક્સ</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">હોમ</a></li>
+                        <li><a href="products.html">ઉત્પાદનો</a></li>
+                        <li><a href="about.html">અમારા વિશે</a></li>
+                        <li><a href="contact.html">સંપર્ક</a></li>
+                    </ul>
+                </div>
+                <div class="footer-right">
+                    <h4>સંપર્ક માહિતી</h4>
+                    <div class="contact-info">
+                        <p>📍 ગામ: નમુનો, જિલ્લો: અમદાવાદ, ગુજરાત</p>
+                        <p>📞 +91 98765 43210</p>
+                        <p>✉️ info@ankushseeds.com</p>
+                        <p>🕒 સોમવાર - શનિવાર, 9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 અંકુશ સીડ્સ. સમસ્ત હક્ક સંરક્ષિત.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="ઉપર જાઓ">↑</button>
+
+    <script src="js/main.js"></script>
+
+<div id="photoModal" onclick="if(event.target===this)closePM()">
+  <div class="pm-box">
+    <button class="pm-close" onclick="closePM()">&#x2715;</button>
+    <div class="pm-name" id="pmName"></div>
+    <img class="pm-img" id="pmImg" src="" alt="">
+    <div class="pm-tabs">
+      <button class="pm-tab active" id="pmTabF" onclick="switchPM('front')">&#128230; આગળ</button>
+      <button class="pm-tab" id="pmTabB" onclick="switchPM('back')">&#128260; પાછળ</button>
+    </div>
+  </div>
+</div>
+<script>
+var _pmF='',_pmB='';
+function openPM(front,back,name){
+  _pmF=front;_pmB=back;
+  document.getElementById('pmName').textContent=name;
+  document.getElementById('pmImg').src=front;
+  document.getElementById('pmImg').alt=name;
+  document.getElementById('pmTabB').style.display=back?'':'none';
+  document.getElementById('pmTabF').className='pm-tab active';
+  document.getElementById('pmTabB').className='pm-tab';
+  document.getElementById('photoModal').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closePM(){
+  document.getElementById('photoModal').classList.remove('active');
+  document.body.style.overflow='';
+}
+function switchPM(side){
+  var img=document.getElementById('pmImg');
+  img.style.opacity='0';
+  setTimeout(function(){img.src=side==='front'?_pmF:_pmB;img.style.opacity='1';},180);
+  document.getElementById('pmTabF').className='pm-tab'+(side==='front'?' active':'');
+  document.getElementById('pmTabB').className='pm-tab'+(side==='back'?' active':'');
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePM();});
+</script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="gu" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>અંકુશ સિલ્વર ધાણી — અંકુશ સીડ્સ</title>
+    <meta name="description" content="અંકુશ સિલ્વર ધાણી - સુગંધિત ધાણાના બીજ, ઉચ્ચ તેલ સામગ્રી, બજાર માંગ">
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="photos/ankush_logo_full.jpeg" alt="અંકુશ સીડ્સ લોગો" class="logo-img">
+                </div>
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">હોમ</a></li>
+                        <li><a href="products.html" class="nav-link active">ઉત્પાદનો</a></li>
+                        <li><a href="about.html" class="nav-link">અમારા વિશે</a></li>
+                        <li><a href="contact.html" class="nav-link">સંપર્ક</a></li>
+                    </ul>
+                </nav>
+                <button class="hamburger" id="hamburger" aria-label="મેનુ ખોલો">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Banner -->
+        <section class="product-hero">
+            <div class="product-hero-bg"></div>
+            <div class="container">
+                <div class="product-hero-content">
+                    <div class="product-hero-left">
+                        <img src="photos/ankushsilver_dhani_front.jpeg" alt="અંકુશ સિલ્વર ધાણી" id="mainProductImage">
+                        <div class="product-thumbnails">
+                            <img src="photos/ankushsilver_dhani_front.jpeg" alt="સિલ્વર ધાણી - આગળ" class="thumbnail active" onclick="changeMainImage(this)">
+                            <img src="photos/ankushsilver_dhani_back.jpeg" alt="સિલ્વર ધાણી - પાછળ" class="thumbnail" onclick="changeMainImage(this)">
+                        </div>
+                    </div>
+                    <div class="product-hero-right">
+                        <h1 class="product-title">અંકુશ સિલ્વર ધાણી</h1>
+                        <p class="product-subtitle">સુગંધિત અને ઉચ્ચ ગુણવત્તાના ધાણાના બીજ</p>
+                        <div class="product-rating">
+                            <span class="stars">⭐⭐⭐⭐⭐</span>
+                            <span class="rating-text">(980+ ખેડૂતોના રિવ્યુ)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">₹800</span>
+                            <span class="price-unit">પ્રતિ કિલો</span>
+                        </div>
+                        <div class="product-highlights">
+                            <div class="highlight-item">
+                                <span class="highlight-icon">🌿</span>
+                                <span>સુગંધિત ધાણા</span>
+                            </div>
+                            <div class="highlight-item">
+                                <span class="highlight-icon">🛢️</span>
+                                <span>ઉચ્ચ તેલ સામગ્રી</span>
+                            </div>
+                            <div class="highlight-item">
+                                <span class="highlight-icon">🏪</span>
+                                <span>બજાર માંગ</span>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <a href="contact.html" class="btn btn-primary btn-large">હવે ખરીદો</a>
+                            <a href="tel:+919876543210" class="btn btn-outline">કૉલ કરો</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Info Section -->
+        <section class="product-info">
+            <div class="container">
+                <div class="section-header">
+                    <h2>અંકુશ સિલ્વર ધાણી વિશે</h2>
+                    <p>રસોઈ અને મસાલા ઉદ્યોગ માટે આદર્શ ધાણાની જાત</p>
+                </div>
+                
+                <!-- Two Column Layout -->
+                <div class="product-details-grid">
+                    <div class="product-images-section">
+                        <img src="photos/ankushsilver_dhani_front.jpeg" alt="અંકુશ સિલ્વર ધાણી - આગળ" class="detail-image">
+                        <img src="photos/ankushsilver_dhani_back.jpeg" alt="અંકુશ સિલ્વર ધાણી - પાછળ" class="detail-image">
+                    </div>
+                    <div class="product-features-section">
+                        <h3>મુખ્ય વિશેષતાઓ</h3>
+                        <ul class="features-list">
+                            <li>
+                                <span class="feature-icon">🌾</span>
+                                <div>
+                                    <strong>ઉચ્ચ ઉત્પાદકતા</strong>
+                                    <p>હેક્ટર દીઠ 12-15 ક્વિન્ટલ ઉત્પાદન</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="feature-icon">🌿</span>
+                                <div>
+                                    <strong>તીવ્ર સુગંધ</strong>
+                                    <p>પ્રાકૃતિક સુગંધ અને સ્વાદ</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="feature-icon">🛢️</span>
+                                <div>
+                                    <strong>ઉચ્ચ તેલ સામગ્રી</strong>
+                                    <p>18-20% તેલ સામગ્રી</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="feature-icon">⏰</span>
+                                <div>
+                                    <strong>ઝડપી પાકવણી</strong>
+                                    <p>90-110 દિવસમાં તૈયાર</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="feature-icon">💰</span>
+                                <div>
+                                    <strong>સારી બજાર કિંમત</strong>
+                                    <p>મસાલા ઉદ્યોગમાં ઉચ્ચ માંગ</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Product Information -->
+        <section class="detailed-info">
+            <div class="container">
+                <div class="info-tabs">
+                    <button class="tab-button active" onclick="showTab('specifications')">તકનીકી વિશિષ્ટતાઓ</button>
+                    <button class="tab-button" onclick="showTab('cultivation')">ખેતીની માહિતી</button>
+                    <button class="tab-button" onclick="showTab('benefits')">ફાયદાઓ</button>
+                    <button class="tab-button" onclick="showTab('reviews')">ખેડૂતોના રિવ્યુ</button>
+                </div>
+
+                <div class="tab-content active" id="specifications">
+                    <h3>તકનીકી વિશિષ્ટતાઓ</h3>
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <span class="spec-label">અંકુરણ દર</span>
+                            <span class="spec-value">92%</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">શુદ્ધતા</span>
+                            <span class="spec-value">97%</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">બીજનું કદ</span>
+                            <span class="spec-value">મધ્યમ થી મોટું</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">પાકવવાનો સમય</span>
+                            <span class="spec-value">90-110 દિવસ</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">ઉત્પાદકતા</span>
+                            <span class="spec-value">12-15 ક્વિન્ટલ/હેક્ટર</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">તેલ સામગ્રી</span>
+                            <span class="spec-value">18-20%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="cultivation">
+                    <h3>ખેતીની સંપૂર્ણ માહિતી</h3>
+                    <div class="cultivation-info">
+                        <div class="cultivation-section">
+                            <h4>વાવણીનો સમય</h4>
+                            <p>ઓક્ટોબર-નવેમ્બર (રબી સીઝન)</p>
+                        </div>
+                        <div class="cultivation-section">
+                            <h4>બીજનું પ્રમાણ</h4>
+                            <p>12-15 કિલોગ્રામ પ્રતિ હેક્ટર</p>
+                        </div>
+                        <div class="cultivation-section">
+                            <h4>અંતર</h4>
+                            <p>લાઇનથી લાઇન: 25 સેમી, છોડથી છોડ: 10 સેમી</p>
+                        </div>
+                        <div class="cultivation-section">
+                            <h4>ખાતર</h4>
+                            <p>NPK 40:20:20 કિલોગ્રામ પ્રતિ હેક્ટર</p>
+                        </div>
+                        <div class="cultivation-section">
+                            <h4>સિંચાઈ</h4>
+                            <p>2-3 પાણી (જરૂરિયાત પ્રમાણે)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="benefits">
+                    <h3>અંકુશ સિલ્વર ધાણીના ફાયદાઓ</h3>
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <span class="benefit-icon">🌿</span>
+                            <h4>પ્રાકૃતિક સુગંધ</h4>
+                            <p>તીવ્ર અને લાંબા સમય સુધી ટકતી સુગંધ</p>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">🏪</span>
+                            <h4>વ્યાપારિક માંગ</h4>
+                            <p>મસાલા ઉદ્યોગમાં ઉચ્ચ માંગ</p>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">💊</span>
+                            <h4>આયુર્વેદિક ગુણો</h4>
+                            <p>પાચન અને સ્વાસ્થ્ય માટે ફાયદાકારક</p>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">📦</span>
+                            <h4>લાંબી શેલ્ફ લાઇફ</h4>
+                            <p>યોગ્ય સંગ્રહમાં લાંબા સમય સુધી ટકે</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="reviews">
+                    <h3>ખેડૂતોના અનુભવો</h3>
+                    <div class="reviews-grid">
+                        <div class="review-card">
+                            <div class="reviewer-info">
+                                <img src="photos/ankush_logo_small.jpeg" alt="મુકેશભાઈ પટેલ">
+                                <div>
+                                    <h4>મુકેશભાઈ પટેલ</h4>
+                                    <p>મહેસાણા જિલ્લો</p>
+                                </div>
+                            </div>
+                            <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                            <p>"સિલ્વર ધાણીની સુગંધ અને ગુણવત્તા ખૂબ સારી છે. બજારમાં સારી કિંમત મળે છે."</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="reviewer-info">
+                                <img src="photos/ankush_logo_small.jpeg" alt="જયેશભાઈ શાહ">
+                                <div>
+                                    <h4>જયેશભાઈ શાહ</h4>
+                                    <p>પાટણ જિલ્લો</p>
+                                </div>
+                            </div>
+                            <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                            <p>"અંકુરણ દર સારો છે અને છોડ તંદુરસ્ત થાય છે. ઉત્પાદન પણ સંતોષકારક છે."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <div class="container">
+                <h2 class="section-title">ધાણીની ખેતી જુઓ</h2>
+                <div class="video-container">
+                    <video autoplay muted loop playsinline>
+                        <source src="/placeholder.mp4" type="video/mp4">
+                        તમારું બ્રાઉઝર વિડિયો સપોર્ટ કરતું નથી.
+                    </video>
+                    <div class="video-overlay">
+                        <h3>અંકુશ સિલ્વર ધાણીની સફળ ખેતી</h3>
+                        <p>વાવણીથી લઈને કાપણી સુધીની સંપૂર્ણ પ્રક્રિયા</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <img src="photos/ankush_logo_full.jpeg" alt="અંકુશ સીડ્સ લોગો" class="footer-logo">
+                    <p class="footer-description">
+                        અંકુશ સીડ્સ - ગુજરાતના ખેડૂતો માટે વિશ્વસનીય અને ગુણવત્તાયુક્ત બીજ પ્રદાતા.
+                    </p>
+                </div>
+                <div class="footer-center">
+                    <h4>ઝડપી લિંક્સ</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">હોમ</a></li>
+                        <li><a href="products.html">ઉત્પાદનો</a></li>
+                        <li><a href="about.html">અમારા વિશે</a></li>
+                        <li><a href="contact.html">સંપર્ક</a></li>
+                    </ul>
+                </div>
+                <div class="footer-right">
+                    <h4>સંપર્ક માહિતી</h4>
+                    <div class="contact-info">
+                        <p>📍 ગામ: નમુનો, જિલ્લો: અમદાવાદ, ગુજરાત</p>
+                        <p>📞 +91 98765 43210</p>
+                        <p>✉️ info@ankushseeds.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 અંકુશ સીડ્સ. સમસ્ત હક્ક સંરક્ષિત.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="ઉપર જાઓ">↑</button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

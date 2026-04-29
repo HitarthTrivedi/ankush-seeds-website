@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Invoice INV-001 — Ankush Seeds</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:      #1a1a1a;
+    --muted:    #6b7280;
+    --border:   #e5e7eb;
+    --accent:   #1d4ed8;
+    --accent-light: #eff6ff;
+    --success:  #16a34a;
+    --bg:       #ffffff;
+    --page-w:   720px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f3f4f6;
+    color: var(--ink);
+    padding: 40px 20px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .page {
+    background: var(--bg);
+    max-width: var(--page-w);
+    margin: 0 auto;
+    padding: 56px 60px;
+    border-radius: 8px;
+    box-shadow: 0 4px 32px rgba(0,0,0,.08);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 32px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 36px;
+  }
+
+  .brand h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    letter-spacing: -.3px;
+    color: var(--ink);
+  }
+  .brand p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  .invoice-tag {
+    text-align: right;
+  }
+  .invoice-tag .label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .invoice-tag .number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--accent);
+  }
+  .invoice-tag .date {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ── PARTIES ── */
+  .parties {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 36px;
+  }
+
+  .party-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .party-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  .party-sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  /* ── STATUS BADGE ── */
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .3px;
+  }
+  .badge.partial {
+    background: #fef9c3;
+    color: #854d0e;
+  }
+  .badge.due {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  /* ── LINE ITEMS ── */
+  .items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 4px;
+  }
+  .items-table thead th {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .items-table thead th:last-child { text-align: right; }
+
+  .items-table tbody td {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .items-table tbody td:last-child { text-align: right; font-weight: 500; }
+
+  .item-name { font-weight: 500; color: var(--ink); }
+  .item-desc { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+
+  /* ── TOTALS ── */
+  .totals {
+    width: 100%;
+    max-width: 280px;
+    margin-left: auto;
+    margin-top: 20px;
+    margin-bottom: 36px;
+  }
+  .totals-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .totals-row.credit { color: var(--success); font-weight: 500; }
+  .totals-row.total {
+    border-top: 2px solid var(--ink);
+    margin-top: 8px;
+    padding-top: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ── PAYMENT ── */
+  .payment-box {
+    background: var(--accent-light);
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+  .payment-box .pay-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .pay-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 13.5px;
+    margin-bottom: 4px;
+  }
+  .pay-key { color: var(--muted); width: 110px; flex-shrink: 0; }
+  .pay-val { font-weight: 500; color: var(--ink); }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .footer-note { font-size: 12px; color: var(--muted); max-width: 320px; line-height: 1.7; }
+  .signature-area { text-align: right; font-size: 12px; color: var(--muted); }
+  .sig-line { width: 140px; border-top: 1px solid #d1d5db; margin: 28px 0 6px auto; }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; padding: 40px 48px; }
+    .no-print { display: none; }
+  }
+
+  /* ── PRINT BUTTON ── */
+  .print-btn {
+    display: block;
+    max-width: var(--page-w);
+    margin: 20px auto 0;
+    padding: 12px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: .3px;
+    transition: background .2s;
+  }
+  .print-btn:hover { background: #1e40af; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand">
+      <h1>Hitarth Trivedi</h1>
+      <p> &amp; Designer</p>
+      <p style="margin-top:4px;font-size:13px;color:#1a1a1a;">hitarth3108@okicici &nbsp;·&nbsp; Vadodara, Gujarat</p>
+    </div>
+    <div class="invoice-tag">
+      <div class="label">Invoice</div>
+      <div class="number">INV-001</div>
+      <div class="date">Date: 29 April 2026</div>
+      <div class="date" style="color:#991b1b;font-weight:500;">Due: 13 May 2026</div>
+    </div>
+  </div>
+
+  <!-- PARTIES -->
+  <div class="parties">
+    <div>
+      <div class="party-label">From</div>
+      <div class="party-name">Hitarth Trivedi</div>
+      <div class="party-sub">Freelance Developer</div>
+      <div class="party-sub">Vadodara, Gujarat, India</div>
+    </div>
+    <div>
+      <div class="party-label">Billed To</div>
+      <div class="party-name">Uday Modhavadia</div>
+      <div class="party-sub">Ankush Seeds</div>
+    </div>
+  </div>
+
+  <!-- STATUS -->
+  <div class="status-row">
+    <span class="badge due"><span class="dot"></span>Payment Due</span>
+  </div>
+
+  <!-- LINE ITEMS -->
+  <table class="items-table">
+    <thead>
+      <tr>
+        <th style="width:60%">Description</th>
+        <th>Qty</th>
+        <th>Rate</th>
+        <th>Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="item-name">Website Design &amp; Development</div>
+          <div class="item-desc">Full website build — responsive design, Gujarati language support,<br>
+          5+ pages (Home, About, Products, Gallery, Contact), mobile-friendly,<br>
+          basic SEO setup, contact form integration.</div>
+        </td>
+        <td>1</td>
+        <td>₹8,000</td>
+        <td>₹8,000</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- TOTALS -->
+  <div class="totals">
+    <div class="totals-row">
+      <span>Subtotal</span>
+      <span>₹8,000.00</span>
+    </div>
+    <div class="totals-row">
+      <span>Tax / GST</span>
+      <span>₹0.00</span>
+    </div>
+    <div class="totals-row total">
+      <span>Total Due</span>
+      <span>₹8,000.00</span>
+    </div>
+  </div>
+
+  <!-- PAYMENT SCHEDULE -->
+  <div style="margin-bottom:20px;">
+    <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#6b7280;font-weight:600;margin-bottom:12px;">Payment Schedule</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div style="border:1px solid #e5e7eb;border-radius:8px;padding:16px 18px;">
+        <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#6b7280;font-weight:600;margin-bottom:6px;">Milestone 1 — Advance</div>
+        <div style="font-size:22px;font-family:'DM Serif Display',serif;color:#1d4ed8;">₹2,000</div>
+        <div style="font-size:12px;color:#6b7280;margin-top:4px;">Due before work begins</div>
+      </div>
+      <div style="border:1px solid #e5e7eb;border-radius:8px;padding:16px 18px;">
+        <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#6b7280;font-weight:600;margin-bottom:6px;">Milestone 2 — On Delivery</div>
+        <div style="font-size:22px;font-family:'DM Serif Display',serif;color:#1d4ed8;">₹6,000</div>
+        <div style="font-size:12px;color:#6b7280;margin-top:4px;">Due upon final website handover</div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:#6b7280;margin-top:10px;text-align:right;">₹2,000 + ₹6,000 = <strong style="color:#1a1a1a;">₹8,000 Total</strong></div>
+  </div>
+
+  <!-- PAYMENT -->
+  <div class="payment-box">
+    <div class="pay-label">Payment Details</div>
+    <div class="pay-row">
+      <span class="pay-key">Method</span>
+      <span class="pay-val">GPay / UPI</span>
+    </div>
+    <div class="pay-row">
+      <span class="pay-key">UPI ID</span>
+      <span class="pay-val">hitarth3108@okicici &nbsp;<span style="color:#6b7280;font-weight:400;font-size:12px;"></span></span>
+    </div>
+    <div class="pay-row">
+      <span class="pay-key">Account Name</span>
+      <span class="pay-val">Hitarth Trivedi</span>
+    </div>
+    <div class="pay-row" style="margin-top:8px;">
+      <span class="pay-key" style="color:#854d0e;">Note</span>
+      <span class="pay-val" style="color:#854d0e;">Please use reference: <strong>INV-001 / Ankush Seeds</strong></span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-note">
+      Thank you for your business, Uday bhai! 🙏<br>
+      Payment is due within <strong>14 days</strong> of this invoice.<br>
+      For queries, feel free to reach out directly.
+    </div>
+    <div class="signature-area">
+      <div class="sig-line"></div>
+      <div style="font-weight:600;color:#1a1a1a;">Hitarth Trivedi</div>
+      <div>Freelance Web Developer</div>
+    </div>
+  </div>
+
+</div>
+
+<button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+</body>
+</html>

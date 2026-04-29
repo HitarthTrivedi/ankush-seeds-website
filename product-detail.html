@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="gu" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ઉત્પાદન વિગતો - અંકુશ સીડ્સ</title>
+    <meta name="description" content="અંકુશ સીડ્સના ઉત્પાદનોની વિસ્તૃત માહિતી">
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="photos/ankush_logo_full.jpeg" alt="અંકુશ સીડ્સ લોગો" class="logo-img">
+                </div>
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">હોમ</a></li>
+                        <li><a href="products.html" class="nav-link active">ઉત્પાદનો</a></li>
+                        <li><a href="about.html" class="nav-link">અમારા વિશે</a></li>
+                        <li><a href="contact.html" class="nav-link">સંપર્ક</a></li>
+                    </ul>
+                </nav>
+                <button class="hamburger" id="hamburger" aria-label="મેનુ ખોલો">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Added hero banner with background, right side content, left side image -->
+        <!-- Product Hero Banner -->
+        <section class="product-hero">
+            <div class="product-hero-bg"></div>
+            <div class="container">
+                <div class="product-hero-content">
+                    <div class="product-hero-left">
+                        <img src="/placeholder.svg?height=500&width=600" alt="ઘઉં - અંકુશ સુવિદર" class="product-hero-image">
+                    </div>
+                    <div class="product-hero-right">
+                        <div class="breadcrumb">
+                            <a href="index.html">હોમ</a> > <a href="products.html">ઉત્પાદનો</a> > <span>ઘઉં - અંકુશ સુવિદર</span>
+                        </div>
+                        <h1 class="product-title">ઘઉં - અંકુશ સુવિદર</h1>
+                        <p class="product-subtitle">ઉચ્ચ ઉત્પાદકતા અને બીમારી પ્રતિકારક ઘઉંના બીજ</p>
+                        <div class="product-rating">
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                            <span class="rating-text">(2,500+ ખેડૂતોના રિવ્યુ)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">₹850</span>
+                            <span class="price-unit">પ્રતિ કિલો</span>
+                            <span class="original-price">₹950</span>
+                        </div>
+                        <div class="product-cta">
+                            <a href="contact.html" class="btn btn-primary btn-large">હવે ખરીદો</a>
+                            <a href="contact.html" class="btn btn-secondary">કિંમત પૂછો</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Added heading with subheading section -->
+        <!-- Product Overview -->
+        <section class="product-overview">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">ઉત્પાદન વિગતો</h2>
+                    <p class="section-subtitle">અંકુશ સુવિદર ઘઉંના બીજની સંપૂર્ણ માહિતી</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Added 2 column layout: left side product images, right side bullet points with icons -->
+        <!-- Product Details Section -->
+        <section class="product-details">
+            <div class="container">
+                <div class="product-details-content">
+                    <div class="product-images">
+                        <div class="main-image">
+                            <img src="/placeholder.svg?height=400&width=500" alt="ઘઉંના બીજ" id="mainProductImage">
+                        </div>
+                        <div class="image-thumbnails">
+                            <img src="/placeholder.svg?height=100&width=100" alt="બીજ" class="thumbnail active" onclick="changeMainImage(this)">
+                            <img src="/placeholder.svg?height=100&width=100" alt="ખેતર" class="thumbnail" onclick="changeMainImage(this)">
+                            <img src="/placeholder.svg?height=100&width=100" alt="અંકુરણ" class="thumbnail" onclick="changeMainImage(this)">
+                            <img src="/placeholder.svg?height=100&width=100" alt="ગુણવત્તા" class="thumbnail" onclick="changeMainImage(this)">
+                        </div>
+                    </div>
+                    <div class="product-features">
+                        <h3>મુખ્ય વિશેષતાઓ</h3>
+                        <ul class="features-list">
+                            <li>
+                                <div class="feature-icon">🌱</div>
+                                <div class="feature-content">
+                                    <h4>95% અંકુરણ દર</h4>
+                                    <p>ઉચ્ચ અંકુરણ દર સાથે વિશ્વસનીય બીજ</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="feature-icon">🛡️</div>
+                                <div class="feature-content">
+                                    <h4>બીમારી પ્રતિકાર</h4>
+                                    <p>કુદરતી બીમારી પ્રતિકારક ક્ષમતા</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="feature-icon">📈</div>
+                                <div class="feature-content">
+                                    <h4>ઉચ્ચ ઉત્પાદકતા</h4>
+                                    <p>પરંપરાગત કરતાં 25% વધુ ઉત્પાદન</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="feature-icon">⏰</div>
+                                <div class="feature-content">
+                                    <h4>120-130 દિવસ</h4>
+                                    <p>ઝડપી પાકવવાનો સમય</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="feature-icon">💧</div>
+                                <div class="feature-content">
+                                    <h4>પાણીની બચત</h4>
+                                    <p>ઓછા પાણીમાં સારું ઉત્પાદન</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="feature-icon">🌾</div>
+                                <div class="feature-content">
+                                    <h4>ઉત્તમ ગુણવત્તા</h4>
+                                    <p>બજારમાં સારી કિંમત મળે છે</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Added detailed about products with icons -->
+        <!-- Detailed Product Information -->
+        <section class="detailed-info">
+            <div class="container">
+                <div class="info-tabs">
+                    <button class="tab-button active" onclick="showTab('specifications')">વિશિષ્ટતાઓ</button>
+                    <button class="tab-button" onclick="showTab('cultivation')">ખેતી માર્ગદર્શન</button>
+                    <button class="tab-button" onclick="showTab('benefits')">ફાયદાઓ</button>
+                    <button class="tab-button" onclick="showTab('reviews')">રિવ્યુ</button>
+                </div>
+
+                <div class="tab-content active" id="specifications">
+                    <div class="specifications-grid">
+                        <div class="spec-item">
+                            <div class="spec-icon">🌱</div>
+                            <h4>અંકુરણ દર</h4>
+                            <p>95% અથવા વધુ</p>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon">🧬</div>
+                            <h4>શુદ્ધતા</h4>
+                            <p>98% ભૌતિક શુદ્ધતા</p>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon">💧</div>
+                            <h4>ભેજ સામગ્રી</h4>
+                            <p>12% કે તેથી ઓછી</p>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon">⚖️</div>
+                            <h4>1000 બીજનું વજન</h4>
+                            <p>40-45 ગ્રામ</p>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon">📏</div>
+                            <h4>છોડની ઊંચાઈ</h4>
+                            <p>90-100 સે.મી.</p>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon">🌾</div>
+                            <h4>દાણાનો રંગ</h4>
+                            <p>સોનેરી પીળો</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="cultivation">
+                    <div class="cultivation-guide">
+                        <div class="guide-section">
+                            <h4>🌱 વાવણીનો સમય</h4>
+                            <p>નવેમ્બર-ડિસેમ્બર (રબી સીઝન)</p>
+                        </div>
+                        <div class="guide-section">
+                            <h4>🌍 માટીની જરૂરિયાત</h4>
+                            <p>સારી ડ્રેનેજ વાળી દોમટ માટી, pH 6.0-7.5</p>
+                        </div>
+                        <div class="guide-section">
+                            <h4>💧 પાણીની જરૂરિયાત</h4>
+                            <p>4-5 પાણી, જરૂર મુજબ</p>
+                        </div>
+                        <div class="guide-section">
+                            <h4>🌱 બીજનો દર</h4>
+                            <p>100-120 કિલો પ્રતિ હેક્ટર</p>
+                        </div>
+                        <div class="guide-section">
+                            <h4>🌾 લણણીનો સમય</h4>
+                            <p>વાવણીના 120-130 દિવસ બાદ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="benefits">
+                    <div class="benefits-list">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">💰</div>
+                            <h4>આર્થિક ફાયદો</h4>
+                            <p>ઉચ્ચ ઉત્પાદન અને સારી બજાર કિંમતથી વધુ નફો</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🌱</div>
+                            <h4>ખેતી સુવિધા</h4>
+                            <p>સરળ ખેતી, ઓછી જાળવણી અને વિશ્વસનીય ઉત્પાદન</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🛡️</div>
+                            <h4>પ્રતિકારક ક્ષમતા</h4>
+                            <p>મુખ્ય બીમારીઓ સામે કુદરતી પ્રતિકાર</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🌾</div>
+                            <h4>ગુણવત્તા</h4>
+                            <p>ઉત્તમ દાણાની ગુણવત્તા અને સ્વાદ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="reviews">
+                    <div class="reviews-section">
+                        <div class="review-item">
+                            <div class="reviewer-info">
+                                <h4>રમેશભાઈ પટેલ</h4>
+                                <p>ખેડા જિલ્લો</p>
+                                <div class="rating">⭐⭐⭐⭐⭐</div>
+                            </div>
+                            <p>"અંકુશ સુવિદર ઘઉંથી મને ખૂબ સારું ઉત્પાદન મળ્યું. બીજની ગુણવત્તા ઉત્તમ છે."</p>
+                        </div>
+                        <div class="review-item">
+                            <div class="reviewer-info">
+                                <h4>કિશોરભાઈ શાહ</h4>
+                                <p>આણંદ જિલ્લો</p>
+                                <div class="rating">⭐⭐⭐⭐⭐</div>
+                            </div>
+                            <p>"3 વર્ષથી આ બીજ વાપરું છું. હંમેશા સારું પરિણામ મળે છે."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Added video section with continuous playing loop -->
+        <!-- Video Section -->
+        <section class="video-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">ખેતરમાં અંકુશ સુવિદર</h2>
+                    <p class="section-subtitle">જુઓ કેવી રીતે અમારા બીજ ખેતરમાં ઉત્તમ પરિણામ આપે છે</p>
+                </div>
+                <div class="video-container">
+                    <video autoplay muted loop playsinline class="farming-video">
+                        <source src="/placeholder.mp4" type="video/mp4">
+                        તમારું બ્રાઉઝર વિડિયો સપોર્ટ કરતું નથી.
+                    </video>
+                    <div class="video-overlay">
+                        <div class="video-content">
+                            <h3>સફળ ખેતીની વાર્તા</h3>
+                            <p>અંકુશ સીડ્સના ઘઉંના બીજથી મળતા ઉત્તમ પરિણામો</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Added subscribe to newsletter section -->
+        
+
+        <!-- Related Products -->
+        <section class="related-products">
+            <div class="container">
+                <h2 class="section-title">સંબંધિત ઉત્પાદનો</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <img src="/placeholder.svg?height=200&width=250" alt="કપાસ - અંકુશ પ્રીમિયમ" loading="lazy">
+                        <div class="product-content">
+                            <h3>કપાસ - અંકુશ પ્રીમિયમ</h3>
+                            <div class="product-price">₹1,200/પેકેટ</div>
+                            <a href="#" class="btn btn-outline">વિગતો જુઓ</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="/placeholder.svg?height=200&width=250" alt="મકાઈ - અંકુશ ગોલ્ડ" loading="lazy">
+                        <div class="product-content">
+                            <h3>મકાઈ - અંકુશ ગોલ્ડ</h3>
+                            <div class="product-price">₹650/કિલો</div>
+                            <a href="#" class="btn btn-outline">વિગતો જુઓ</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="/placeholder.svg?height=200&width=250" alt="ચોખા - અંકુશ બાસમતી" loading="lazy">
+                        <div class="product-content">
+                            <h3>ચોખા - અંકુશ બાસમતી</h3>
+                            <div class="product-price">₹1,100/કિલો</div>
+                            <a href="#" class="btn btn-outline">વિગતો જુઓ</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <img src="photos/ankush_logo_full.jpeg" alt="અંકુશ સીડ્સ લોગો" class="footer-logo">
+                    <p class="footer-description">
+                        અંકુશ સીડ્સ - ગુજરાતના ખેડૂતો માટે વિશ્વસનીય અને ગુણવત્તાયુક્ત બીજ પ્રદાતા. 
+                        અમે તમારા પાકની સફળતા માટે પ્રતિબદ્ધ છીએ.
+                    </p>
+                </div>
+                <div class="footer-center">
+                    <h4>ઝડપી લિંક્સ</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">હોમ</a></li>
+                        <li><a href="products.html">ઉત્પાદનો</a></li>
+                        <li><a href="about.html">અમારા વિશે</a></li>
+                        <li><a href="contact.html">સંપર્ક</a></li>
+                    </ul>
+                </div>
+                <div class="footer-right">
+                    <h4>સંપર્ક માહિતી</h4>
+                    <div class="contact-info">
+                        <p>📍 ગામ: નમુનો, જિલ્લો: અમદાવાદ, ગુજરાત</p>
+                        <p>📞 +91 98765 43210</p>
+                        <p>✉️ info@ankushseeds.com</p>
+                        <p>🕒 સોમવાર - શનિવાર, 9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 અંકુશ સીડ્સ. સમસ્ત હક્ક સંરક્ષિત.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="ઉપર જાઓ">↑</button>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Product detail page specific functions
+        function changeMainImage(thumbnail) {
+            const mainImage = document.getElementById('mainProductImage');
+            mainImage.src = thumbnail.src.replace('height=100&width=100', 'height=400&width=500');
+            
+            // Update active thumbnail
+            document.querySelectorAll('.thumbnail').forEach(thumb => thumb.classList.remove('active'));
+            thumbnail.classList.add('active');
+        }
+
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(button => button.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

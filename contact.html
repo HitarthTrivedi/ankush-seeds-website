@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="gu" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>સંપર્ક - અંકુશ સીડ્સ</title>
+    <meta name="description" content="અંકુશ સીડ્સ સાથે સંપર્ક કરો - ફોન, ઈમેલ અથવા સંપર્ક ફોર્મ દ્વારા">
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="photos/Ankush-logo.png" alt="અંકુશ સીડ્સ લોગો" class="logo-img">
+                </div>
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">હોમ</a></li>
+                        <li><a href="products.html" class="nav-link">ઉત્પાદનો</a></li>
+                        <li><a href="about.html" class="nav-link">અમારા વિશે</a></li>
+                        <li><a href="contact.html" class="nav-link active">સંપર્ક</a></li>
+                    </ul>
+                </nav>
+                <button class="hamburger" id="hamburger" aria-label="મેનુ ખોલો">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title">અમારો સંપર્ક કરો</h1>
+                <p class="page-subtitle">અમે તમારી મદદ માટે હંમેશા તૈયાર છીએ</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact-grid">
+                    <!-- Contact Form -->
+                    <div class="contact-form-container">
+                        <h2>સંદેશ મોકલો</h2>
+                        <form class="contact-form" id="contactForm" action="https://formspree.io/f/mgorgone" method="POST">
+                            <div class="form-group">
+
+                                <label for="name">નામ *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="company">ફાર્મ / કંપની</label>
+                                <input type="text" id="company" name="company">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">ઈમેલ *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">ફોન નંબર</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">વિષય</label>
+                                <select id="subject" name="subject">
+                                    <option value="">વિષય પસંદ કરો</option>
+                                    <option value="product-inquiry">ઉત્પાદન પૂછપરછ</option>
+                                    <option value="bulk-order">મોટા ઓર્ડર</option>
+                                    <option value="technical-support">ટેકનિકલ સહાય</option>
+                                    <option value="partnership">ભાગીદારી</option>
+                                    <option value="other">અન્ય</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">સંદેશ *</label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-large">મોકલો</button>
+                        </form>
+                        
+                        <div class="form-success" id="formSuccess" style="display: none;">
+                            <p>તમારો સંદેશ પ્રાપ્ત થયો — અમે ટૂંક સમયમાં સંપર્ક કરીશું.</p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="contact-info-container">
+                        <h2>સંપર્ક માહિતી</h2>
+                        
+                        <div class="contact-info-card">
+                            <h3>📍 સરનામું</h3>
+                            <p>
+                                અંકુશ સીડ્સ<br>
+                                ગામ: નમુનો<br>
+                                જિલ્લો: અમદાવાદ<br>
+                                ગુજરાત - 380001
+                            </p>
+                        </div>
+                        
+                        <div class="contact-info-card">
+                            <h3>📞 ફોન</h3>
+                            <p>
+                                મુખ્ય: +91 98765 43210<br>
+                                વૈકલ્પિક: +91 98765 43211
+                            </p>
+                        </div>
+                        
+                        <div class="contact-info-card">
+                            <h3>✉️ ઈમેલ</h3>
+                            <p>
+                                સામાન્ય: info@ankushseeds.com<br>
+                                વેચાણ: sales@ankushseeds.com<br>
+                                સહાય: support@ankushseeds.com
+                            </p>
+                        </div>
+                        
+                        <div class="contact-info-card">
+                            <h3>🕒 કામના કલાકો</h3>
+                            <p>
+                                સોમવાર - શનિવાર<br>
+                                સવારે 9:00 - સાંજે 6:00<br>
+                                રવિવાર બંધ
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="container">
+                <h2 class="section-title">અમારું સ્થાન</h2>
+                <div class="map-container">
+                    <!-- Google Maps Embed Placeholder -->
+                    <div class="map-placeholder">
+                        <p>🗺️ Google Maps અહીં લોડ થશે</p>
+                        <p>વાસ્તવિક નકશા માટે Google Maps API કી જરૂરી છે</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <img src="photos/ankush_logo_full.jpeg" alt="અંકુશ સીડ્સ લોગો" class="footer-logo">
+                    <p class="footer-description">
+                        અંકુશ સીડ્સ - ગુજરાતના ખેડૂતો માટે વિશ્વસનીય અને ગુણવત્તાયુક્ત બીજ પ્રદાતા. 
+                        અમે તમારા પાકની સફળતા માટે પ્રતિબદ્ધ છીએ.
+                    </p>
+                </div>
+                <div class="footer-center">
+                    <h4>ઝડપી લિંક્સ</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">હોમ</a></li>
+                        <li><a href="products.html">ઉત્પાદનો</a></li>
+                        <li><a href="about.html">અમારા વિશે</a></li>
+                        <li><a href="contact.html">સંપર્ક</a></li>
+                    </ul>
+                </div>
+                <div class="footer-right">
+                    <h4>સંપર્ક માહિતી</h4>
+                    <div class="contact-info">
+                        <p>📍 ગામ: નમુનો, જિલ્લો: અમદાવાદ, ગુજરાત</p>
+                        <p>📞 +91 98765 43210</p>
+                        <p>✉️ info@ankushseeds.com</p>
+                        <p>🕒 સોમવાર - શનિવાર, 9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 અંકુશ સીડ્સ. સમસ્ત હક્ક સંરક્ષિત.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="ઉપર જાઓ">↑</button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
