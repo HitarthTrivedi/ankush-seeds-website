@@ -45,21 +45,16 @@ function initializeNavigation() {
     })
   }
 
-  // Header scroll effect
+  // Header scroll effect (passive for performance)
   if (header) {
     window.addEventListener("scroll", () => {
-      if (window.scrollY > 100) {
-        header.classList.add("scrolled")
-      } else {
-        header.classList.remove("scrolled")
-      }
-    })
+      header.classList.toggle("scrolled", window.scrollY > 100)
+    }, { passive: true })
   }
 }
 
 // Scroll effects and animations
 function initializeScrollEffects() {
-  // Animate elements on scroll
   const observerOptions = {
     threshold: 0.1,
     rootMargin: "0px 0px -50px 0px",
@@ -68,9 +63,13 @@ function initializeScrollEffects() {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.style.opacity = "1"
-        entry.target.style.transform = "translateY(0)"
-        entry.target.classList.add("animate-in")
+        const delay = (entry.target.dataset.staggerIndex || 0) * 80
+        setTimeout(() => {
+          entry.target.style.opacity = "1"
+          entry.target.style.transform = "translateY(0)"
+          entry.target.classList.add("animate-in")
+        }, delay)
+        observer.unobserve(entry.target)
       }
     })
   }, observerOptions)
@@ -78,10 +77,24 @@ function initializeScrollEffects() {
   const animatedElements = document.querySelectorAll(
     ".feature-card, .product-card, .team-member, .value-card, .why-choose-card, .category-card, .bestseller-card, .story-card, .spec-item, .benefit-item",
   )
+
+  // Group by parent so stagger resets per section
+  const groups = new Map()
+  animatedElements.forEach((el) => {
+    const parent = el.parentElement
+    if (!groups.has(parent)) groups.set(parent, [])
+    groups.get(parent).push(el)
+  })
+  groups.forEach((children) => {
+    children.forEach((el, i) => {
+      el.dataset.staggerIndex = i
+    })
+  })
+
   animatedElements.forEach((el) => {
     el.style.opacity = "0"
-    el.style.transform = "translateY(30px)"
-    el.style.transition = "opacity 0.6s ease-out, transform 0.6s ease-out"
+    el.style.transform = "translateY(28px)"
+    el.style.transition = "opacity 0.55s cubic-bezier(0.25, 1, 0.5, 1), transform 0.55s cubic-bezier(0.25, 1, 0.5, 1)"
     observer.observe(el)
   })
 }
@@ -144,16 +157,20 @@ function initializeAnimations() {
     })
   })
 
-  // Parallax effect for hero section
-  window.addEventListener("scroll", () => {
-    const scrolled = window.pageYOffset
-    const parallaxElements = document.querySelectorAll(".hero-bg")
-
-    parallaxElements.forEach((element) => {
-      const speed = 0.5
-      element.style.transform = `translateY(${scrolled * speed}px)`
-    })
-  })
+  // Parallax effect for hero section (RAF-throttled)
+  const heroBg = document.querySelector(".hero-bg")
+  if (heroBg) {
+    let ticking = false
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          heroBg.style.transform = `translateY(${window.pageYOffset * 0.3}px)`
+          ticking = false
+        })
+        ticking = true
+      }
+    }, { passive: true })
+  }
 }
 
 function initializeImageGallery() {

@@ -8,11 +8,27 @@
     <link rel="icon" href="assets/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <!-- Header -->
+    <!-- Top Info Bar -->
+    <div class="top-info-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="top-bar-left">
+                    <a href="tel:+919876543210" class="top-bar-item">?? +91 98765 43210</a>
+                    <a href="mailto:info@ankushseeds.com" class="top-bar-item">?? info@ankushseeds.com</a>
+                </div>
+                <div class="top-bar-right">
+                    <a href="#" class="top-social" aria-label="Facebook">f</a>
+                    <a href="#" class="top-social" aria-label="Instagram">??</a>
+                    <a href="https://wa.me/919876543210" class="top-social whatsapp-icon" aria-label="WhatsApp">??</a>
+                    <a href="#" class="top-social" aria-label="YouTube">?</a>
+                </div>
+            </div>
+        </div>
+    </div>    <!-- Header -->
     <header class="header" id="header">
         <div class="container">
             <div class="header-content">
@@ -389,5 +405,14 @@
             event.target.classList.add('active');
         }
     </script>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="white"><path d="M16.004 0h-.008C7.174 0 .002 7.174.002 16c0 3.5 1.128 6.744 3.046 9.378L1.06 31.294l6.166-1.964A15.89 15.89 0 0 0 16.004 32C24.826 32 32 24.826 32 16S24.826 0 16.004 0zm9.32 22.616c-.39 1.1-1.932 2.012-3.168 2.278-.846.178-1.95.32-5.668-1.218-4.762-1.966-7.82-6.798-8.06-7.114-.228-.316-1.926-2.566-1.926-4.894 0-2.328 1.218-3.472 1.652-3.946.39-.426 1.034-.632 1.65-.632.2 0 .378.02.54.036.434.02.652.046 .938.726.358.846 1.23 3.006 1.338 3.226.11.22.218.516.072.826-.134.316-.252.456-.472.706-.22.25-.428.442-.648.712-.2.236-.426.488-.178.94.248.446 1.104 1.82 2.37 2.95 1.63 1.452 3.004 1.904 3.43 2.114.426.21.674.178.922-.108.248-.286 1.064-1.236 1.348-1.662.284-.426.568-.354.958-.212.392.142 2.48 1.172 2.906 1.384.426.214.71.32.816.498.108.178.108 1.026-.282 2.126z"/></svg>
+    </a>
+    <a href="contact.html" class="quick-inquiry-float">
+        <span class="qi-icon">??</span>
+        <span class="qi-text">????<br>??????</span>
+    </a>
 </body>
 </html>
